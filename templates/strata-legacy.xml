@@ -38,12 +38,27 @@ Settings, API key and logs stay. A deleted model is downloaded again when you ch
   <Requires>Nvidia Driver plugin with driver 575.51 or newer, an NVIDIA Pascal card and a CPU with AVX.</Requires>
   <Icon>https://raw.githubusercontent.com/Popoboxxo/unraid-templates/main/icon.png</Icon>
   <Date>2026-12-30</Date>
-  <Changes>### 2026-12-30
-- First public version of the template. Experimental: use at your own risk.
-- Host port is 8083 by default (8080 is often taken).
-- New field Conversation memory; strata-clean in the console deletes downloaded models.
-- Context choices sorted and cleaned up.
-- Context starts at 16k: 32k does not fit a 5 GB card.</Changes>
+  <Changes>### 0.2.46-legacy.3 (2026-12-30)
+**New**
+- Field &quot;Conversation memory&quot;: smaller formats fit a longer context
+- Console command strata-clean lists and deletes downloaded models
+- Setup, settings and troubleshooting explained in the template
+
+**Changed**
+- Context choices sorted: 8k to 256k
+
+### 0.2.46-legacy.2 (2026-12-30)
+**New**
+- Diagnosis in the log and in diagnosis.txt when a start fails
+- Experimental and own-risk warnings
+
+**Changed**
+- Default port is 8083 (8080 is often taken)
+- Context starts at 16k (32k does not fit a 5 GB card)
+
+### 0.2.46-legacy.1 (2026-12-30)
+**New**
+- First build for Pascal cards and CPUs without AVX2</Changes>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Popoboxxo/unraid-templates/main/templates/strata-legacy.xml</TemplateURL>
   <ExtraParams>--runtime=nvidia --ulimit memlock=-1:-1 --shm-size=2g --stop-timeout=120</ExtraParams>
