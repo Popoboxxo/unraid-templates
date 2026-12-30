@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>strata-legacy</Name>
+  <Repository>ghcr.io/popoboxxo/strata:latest-legacy</Repository>
+  <Registry>https://github.com/Popoboxxo/Strata/pkgs/container/strata</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Popoboxxo/Strata</Support>
+  <Project>https://github.com/Niko1221/Strata</Project>
+  <Overview>EXPERIMENTAL, UNOFFICIAL BUILD. USE AT YOUR OWN RISK: no warranty, no support promise, tested on a single system only (5 GB Pascal card, ornith Q4_K_M, context 16k); other models are untested. Not affiliated with or endorsed by the Strata authors.
+
+Strata LLM server (OpenAI and Anthropic compatible API) for a Pascal card (sm_61) and a CPU with AVX but without AVX2. Experimental and slow. The first start downloads the chosen model (20 to 250 GB). Needs the Nvidia Driver plugin, driver 575.51 or newer.</Overview>
+  <Category>AI:</Category>
+  <Beta>true</Beta>
+  <Requires>Nvidia Driver plugin with driver 575.51 or newer, an NVIDIA Pascal card and a CPU with AVX.</Requires>
+  <Icon>https://raw.githubusercontent.com/Popoboxxo/unraid-templates/main/icon.png</Icon>
+  <Date>2026-12-30</Date>
+  <Changes>### 2026-12-30
+- First public version of the template. Experimental: use at your own risk.
+- Host port is 8083 by default (8080 is often taken).
+- Context starts at 16k: 32k does not fit a 5 GB card.</Changes>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Popoboxxo/unraid-templates/main/templates/strata-legacy.xml</TemplateURL>
+  <ExtraParams>--runtime=nvidia --ulimit memlock=-1:-1 --shm-size=2g --stop-timeout=120</ExtraParams>
+  <Config Name="API port" Target="8080" Default="8083" Mode="tcp" Description="Host port of the API and the web page" Type="Port" Display="always" Required="true" Mask="false">8083</Config>
+  <Config Name="Data folder" Target="/data" Default="/mnt/user/appdata/strata" Mode="rw" Description="Model files, presets, key, logs. Keep it on an SSD pool (a share with the pool as primary storage, or the /mnt/(pool name)/appdata/strata path), never on the array." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/strata</Config>
+  <Config Name="API key" Target="API_KEY" Default="" Mode="" Description="Key the clients must send, 16 characters or more (openssl rand -hex 24)" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="GPU UUID" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="all, or the card's UUID (GPU-...) from the Nvidia Driver plugin page. Several cards: UUIDs separated by commas." Type="Variable" Display="always" Required="true" Mask="false">all</Config>
+  <Config Name="Model and quantization" Target="MODEL_CHOICE" Default="auto|qwen4-35b-a3b/Compact|qwen4-35b-a3b/Balanced|qwen4-35b-a3b/Ultra|qwen4-35b-a3b/UD-Q4_K_XL|qwen4-35b-a3b/UD-IQ4_XS|qwen4-35b-a3b/UD-IQ3_XXS|qwen4-35b-a3b/UD-Q5_K_XL|qwen4-35b-a3b/UD-Q6_K_XL|qwen4-35b-a3b/UD-Q8_K_XL|qwen4-35b-a3b/UD-Q4_K_M|qwen4-35b-a3b/GSQ-RCO-IQ2_S|qwen4-35b-a3b/GSQ-RCO-Q2_K_XL|qwen4-35b-a3b/GSQ-RCO-IQ3_XXS|qwen4-35b-a3b/GSQ-RCO-IQ3_S|qwen4-35b-a3b/GSQ-RCO-IQ3_XXS-abliterated|qwen4-35b-a3b/GSQ-RCO-IQ2_S-abliterated|qwen4-35b-a3b/UkisAI-GSQ-RCO-IQ2_S|qwen4-35b-a3b/UkisAI-GSQ-RCO-Q2_K_XL|qwen4-35b-a3b/UkisAI-GSQ-RCO-IQ3_XXS|qwen4-35b-a3b/UkisAI-GSQ-RCO-IQ3_S|qwen4-35b-a3b/GSQ-RCO-Q3_K_XXS|qwen4-35b-a3b/GSQ-RCO-Q3_K|qwen4-35b-a3b/GSQ-RCO-Q3_K_XL|qwen4-35b-a3b/GSQ-RCO-Q4_K_S|qwen4-35b-a3b/AD-Uncensored-IQ2_XXS|qwen4-35b-a3b/AD-Uncensored-IQ2_XS|qwen4-35b-a3b/AD-Uncensored-IQ3_S|qwen4-35b-a3b/AD-Uncensored-IQ4_XS|qwen4-35b-a3b/AD-Uncensored-Q4_K_M|qwen4-35b-a3b/AD-Uncensored-Q5_K_M|qwen4-35b-a3b/AD-Uncensored-Q6_K|qwen4-35b-a3b/AD-Uncensored-Q8_0|qwen4-35b-a3b/GSQ-RCO-Q4_K_S-abliterated|qwen/Q2_0|qwen/IQ2_XS|qwen/IQ3_XXS|qwen/IQ3_S|swift/IQ2_XS|swift/IQ3_XXS|swift/IQ3_S|coder/IQ1_M|unsloth/UD-IQ4_XS|unsloth/UD-Q4_K_XL|unsloth/UD-Q5_K_XL|unsloth/UD-Q6_K_XL|unsloth/Q8_0|unsloth/UD-IQ1_M|unsloth/UD-Q2_0|unsloth/UD-IQ2_XS|unsloth/UD-Q2_K_XL|unsloth/UD-IQ3_XXS|unsloth/UD-Q3_K_XL|unsloth/UD-IQ4_XS-v31|gyro/Gyro-S|gyro/Gyro-M|qwen36/UD-Q4_K_XL|qwen36/UD-Q6_K_XL|qwen36/Q8_0|ornith/Q4_K_M|ornith/Q5_K_M|ornith/Q6_K|ornith/Q8_0|nemochonk/GSQ-RCO-IQ3_S|nemochonk/GSQ-RCO-IQ3_XXS|nemochonk/GSQ-RCO-IQ2_S|nemochonk/GSQ-RCO-IQ2_XS|nemochonk/GSQ-RCO-IQ2_XXS|nemochonk/Ultra|nemochonk/Compact|nemochonk/CHiPS-Ultra|nemochonk/CHiPS-Compact|deepseek41/GSQ-RCO-IQ1_S|deepseek41/GSQ-RCO-IQ1_M|deepseek41/GSQ-RCO-IQ2_XXS|hy4-flash/GSQ-RCO-IQ2_XXS|hy4-flash/GSQ-RCO-IQ2_S|hy4-flash/GSQ-RCO-Q2_K_XL|hy4-flash/GSQ-RCO-Q3_K_S|hy4-flash/IQ2_CH|hy4-flash/IQ2_AH|hy4-flash/Q4_K_M|hy4-flash/IQ2_M|hy4-flash/IQ3_XXS|hy4-flash/IQ3_S|hy4-flash/IQ4_XS|custom" Mode="" Description="family/size. auto: Strata picks one for this card. custom: use the two fields under Show more settings. None of these has been measured on this hardware; big ones need much RAM and disk." Type="Variable" Display="always" Required="true" Mask="false">qwen4-35b-a3b/Compact</Config>
+  <Config Name="Context" Target="CONTEXT" Default="16k|8k|21504|32k|64k|128k|256k" Mode="" Description="Longer needs more video memory. A 5 GB card fits about 21k with ornith; start with 16k." Type="Variable" Display="always" Required="false" Mask="false">16k</Config>
+  <Config Name="Drafting" Target="DRAFTING" Default="off|auto|mtp|dflash2" Mode="" Description="off saves video memory" Type="Variable" Display="advanced" Required="false" Mask="false">off</Config>
+  <Config Name="Pictures" Target="VISION" Default="off|cpu" Mode="" Description="cpu: pictures are read on the processor (slow). The image has no GPU picture reader." Type="Variable" Display="advanced" Required="false" Mask="false">off</Config>
+  <Config Name="Parallel requests" Target="PARALLEL" Default="1|2|3|4|5|6|7|8" Mode="" Description="Each one needs more memory" Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="Custom family" Target="FAMILY" Default="" Mode="" Description="Only with Model = custom" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Custom size" Target="MODEL" Default="" Mode="" Description="Only with Model = custom" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Own model files" Target="MODEL_PATH" Default="" Mode="" Description="Folder inside the container, e.g. /data/my-model (files you already have; nothing is downloaded)" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
