@@ -46,8 +46,8 @@ cat /data/diagnosis.txt                   last system report and cause of a fail
   <Beta>true</Beta>
   <Requires>Nvidia Driver plugin with driver 575.51 or newer, an NVIDIA card from Pascal up and a CPU with AVX.</Requires>
   <Icon>https://raw.githubusercontent.com/Popoboxxo/unraid-templates/main/icon.png</Icon>
-  <Date>2026-12-30</Date>
-  <Changes>### 0.2.46-legacy.4 (2026-12-30)
+  <Date>2026-12-31</Date>
+  <Changes>### 0.2.46-legacy.4 (2026-12-31)
 **New**
 - One image for NVIDIA cards from Pascal up (before: Pascal only)
 - Compose file for TrueNAS
