@@ -6,16 +6,19 @@
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/Popoboxxo/Strata</Support>
+  <Support>https://github.com/Popoboxxo/Strata/issues</Support>
   <Project>https://github.com/Niko1221/Strata</Project>
   <Overview>EXPERIMENTAL, UNOFFICIAL BUILD. USE AT YOUR OWN RISK: no warranty, no support promise. Not affiliated with or endorsed by the Strata authors.
 
-Strata is a local LLM server with an OpenAI and Anthropic compatible API and a web page. This image is built for older hardware: NVIDIA Pascal cards (sm_61) and CPUs with AVX but without AVX2.
+Strata is a local LLM server with an OpenAI and Anthropic compatible API and a web page. This image is built for older hardware: CPUs with AVX but without AVX2, with NVIDIA cards from Pascal (sm_61) up.
 
 WHAT YOU NEED
 - Nvidia Driver plugin, driver 575.51 or newer
 - Plenty of RAM: on small cards most of the model runs on the CPU
 - An SSD with free space: 20 to 250 GB per model
+
+PROFILES
+Strata legacy profile picks a tested combination and replaces the model and memory fields. none: your own fields apply.
 
 FIRST START
 1. Set an API key (16 characters or more) and, if you like, the GPU UUID.
@@ -23,7 +26,7 @@ FIRST START
 3. The model is downloaded first. Follow the container log until it says "Strata is serving".
 4. Open the WebUI and enter your API key.
 
-TESTED (one system only): 5 GB Pascal card, ornith/Q4_K_M, context 16k, about 20 tokens per second. All other models are untested.
+TESTED (one system only): 5 GB Pascal card, ornith/Q4_K_M, about 21 tokens per second. With Conversation memory int8, context 32k works well; 48k works too, but reading a 45,000-token prompt took about 9 minutes. All other models are untested.
 
 IF THE START FAILS
 The log ends with a diagnosis that names the cause; it is also saved as diagnosis.txt in the data folder. "does not fit on this graphics card": lower Context or choose a smaller Conversation memory. Warnings about a missing AVX2 are expected with this image.
@@ -32,13 +35,35 @@ CLEANING UP (container icon, Console)
 strata-clean            list downloaded models, deletes nothing
 strata-clean NAME       delete one model (asks first)
 strata-clean --unused   delete all but the one in use (asks for each)
-Settings, API key and logs stay. A deleted model is downloaded again when you choose it.</Overview>
+Settings, API key and logs stay. A deleted model is downloaded again when you choose it.
+
+OTHER COMMANDS (container icon, Console)
+strata launch --status                    is the server running, and with what
+strata launch --show-key --preset docker  show the API key
+strata logs --follow                      follow the engine log (stop with Ctrl+C)
+cat /data/diagnosis.txt                   last system report and cause of a failed start</Overview>
   <Category>AI:</Category>
   <Beta>true</Beta>
-  <Requires>Nvidia Driver plugin with driver 575.51 or newer, an NVIDIA Pascal card and a CPU with AVX.</Requires>
+  <Requires>Nvidia Driver plugin with driver 575.51 or newer, an NVIDIA card from Pascal up and a CPU with AVX.</Requires>
   <Icon>https://raw.githubusercontent.com/Popoboxxo/unraid-templates/main/icon.png</Icon>
   <Date>2026-12-30</Date>
-  <Changes>### 0.2.46-legacy.3 (2026-12-30)
+  <Changes>### 0.2.46-legacy.4 (2026-12-30)
+**New**
+- One image for NVIDIA cards from Pascal up (before: Pascal only)
+- Compose file for TrueNAS
+- Field &quot;Strata legacy profile&quot;: pick a tested combination; first one is pascal-5gb-ornith
+- Console commands listed in the description
+- A failed start now also shows the last lines of the start itself
+- The report lists the engine versions and recognises a downloaded engine
+
+**Changed**
+- Tested settings updated: 32k and 48k with int8
+- Support link leads to the issues page
+
+**Fixed**
+- Setting up a model no longer downloads an engine that does not run on this hardware
+
+### 0.2.46-legacy.3 (2026-12-30)
 **New**
 - Field &quot;Conversation memory&quot;: smaller formats fit a longer context
 - Console command strata-clean lists and deletes downloaded models
@@ -66,8 +91,9 @@ Settings, API key and logs stay. A deleted model is downloaded again when you ch
   <Config Name="Data folder" Target="/data" Default="/mnt/user/appdata/strata" Mode="rw" Description="Downloaded models, settings, key and logs. Keep it on an SSD pool, never on the array. Clean up with strata-clean in the console." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/strata</Config>
   <Config Name="API key" Target="API_KEY" Default="" Mode="" Description="Password your apps and the web page must send. 16 characters or more, for example from: openssl rand -hex 24" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="GPU UUID" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="all, or the UUID of your card (GPU-...), shown on the Nvidia Driver plugin page. Several cards: UUIDs separated by commas." Type="Variable" Display="always" Required="true" Mask="false">all</Config>
+  <Config Name="Strata legacy profile" Target="STRATA_LEGACY_PROFILE" Default="none|pascal-5gb-ornith" Mode="" Description="A tested combination. It replaces Model, Context, Conversation memory, Drafting, Pictures and Parallel. none: your fields apply. pascal-5gb-ornith: 5 GB Pascal card, ornith Q4_K_M, context 32k, int8." Type="Variable" Display="always" Required="false" Mask="false">none</Config>
   <Config Name="Model and quantization" Target="MODEL_CHOICE" Default="auto|qwen4-35b-a3b/Compact|qwen4-35b-a3b/Balanced|qwen4-35b-a3b/Ultra|qwen4-35b-a3b/UD-Q4_K_XL|qwen4-35b-a3b/UD-IQ4_XS|qwen4-35b-a3b/UD-IQ3_XXS|qwen4-35b-a3b/UD-Q5_K_XL|qwen4-35b-a3b/UD-Q6_K_XL|qwen4-35b-a3b/UD-Q8_K_XL|qwen4-35b-a3b/UD-Q4_K_M|qwen4-35b-a3b/GSQ-RCO-IQ2_S|qwen4-35b-a3b/GSQ-RCO-Q2_K_XL|qwen4-35b-a3b/GSQ-RCO-IQ3_XXS|qwen4-35b-a3b/GSQ-RCO-IQ3_S|qwen4-35b-a3b/GSQ-RCO-IQ3_XXS-abliterated|qwen4-35b-a3b/GSQ-RCO-IQ2_S-abliterated|qwen4-35b-a3b/UkisAI-GSQ-RCO-IQ2_S|qwen4-35b-a3b/UkisAI-GSQ-RCO-Q2_K_XL|qwen4-35b-a3b/UkisAI-GSQ-RCO-IQ3_XXS|qwen4-35b-a3b/UkisAI-GSQ-RCO-IQ3_S|qwen4-35b-a3b/GSQ-RCO-Q3_K_XXS|qwen4-35b-a3b/GSQ-RCO-Q3_K|qwen4-35b-a3b/GSQ-RCO-Q3_K_XL|qwen4-35b-a3b/GSQ-RCO-Q4_K_S|qwen4-35b-a3b/AD-Uncensored-IQ2_XXS|qwen4-35b-a3b/AD-Uncensored-IQ2_XS|qwen4-35b-a3b/AD-Uncensored-IQ3_S|qwen4-35b-a3b/AD-Uncensored-IQ4_XS|qwen4-35b-a3b/AD-Uncensored-Q4_K_M|qwen4-35b-a3b/AD-Uncensored-Q5_K_M|qwen4-35b-a3b/AD-Uncensored-Q6_K|qwen4-35b-a3b/AD-Uncensored-Q8_0|qwen4-35b-a3b/GSQ-RCO-Q4_K_S-abliterated|qwen/Q2_0|qwen/IQ2_XS|qwen/IQ3_XXS|qwen/IQ3_S|swift/IQ2_XS|swift/IQ3_XXS|swift/IQ3_S|coder/IQ1_M|unsloth/UD-IQ4_XS|unsloth/UD-Q4_K_XL|unsloth/UD-Q5_K_XL|unsloth/UD-Q6_K_XL|unsloth/Q8_0|unsloth/UD-IQ1_M|unsloth/UD-Q2_0|unsloth/UD-IQ2_XS|unsloth/UD-Q2_K_XL|unsloth/UD-IQ3_XXS|unsloth/UD-Q3_K_XL|unsloth/UD-IQ4_XS-v31|gyro/Gyro-S|gyro/Gyro-M|qwen36/UD-Q4_K_XL|qwen36/UD-Q6_K_XL|qwen36/Q8_0|ornith/Q4_K_M|ornith/Q5_K_M|ornith/Q6_K|ornith/Q8_0|nemochonk/GSQ-RCO-IQ3_S|nemochonk/GSQ-RCO-IQ3_XXS|nemochonk/GSQ-RCO-IQ2_S|nemochonk/GSQ-RCO-IQ2_XS|nemochonk/GSQ-RCO-IQ2_XXS|nemochonk/Ultra|nemochonk/Compact|nemochonk/CHiPS-Ultra|nemochonk/CHiPS-Compact|deepseek41/GSQ-RCO-IQ1_S|deepseek41/GSQ-RCO-IQ1_M|deepseek41/GSQ-RCO-IQ2_XXS|hy4-flash/GSQ-RCO-IQ2_XXS|hy4-flash/GSQ-RCO-IQ2_S|hy4-flash/GSQ-RCO-Q2_K_XL|hy4-flash/GSQ-RCO-Q3_K_S|hy4-flash/IQ2_CH|hy4-flash/IQ2_AH|hy4-flash/Q4_K_M|hy4-flash/IQ2_M|hy4-flash/IQ3_XXS|hy4-flash/IQ3_S|hy4-flash/IQ4_XS|custom" Mode="" Description="family/size. Downloaded on the first start (20 to 250 GB). Tested: ornith/Q4_K_M. auto: Strata picks one. custom: use the Custom family and Custom size fields." Type="Variable" Display="always" Required="true" Mask="false">qwen4-35b-a3b/Compact</Config>
-  <Config Name="Context" Target="CONTEXT" Default="8k|16k|32k|48k|64k|128k|256k" Mode="" Description="How much text the model can keep in mind, in tokens. Longer needs more video memory. On a 5 GB card with default Conversation memory 16k fits and 32k does not." Type="Variable" Display="always" Required="false" Mask="false">16k</Config>
+  <Config Name="Context" Target="CONTEXT" Default="8k|16k|32k|48k|64k|128k|256k" Mode="" Description="How much text the model can keep in mind, in tokens. Longer needs more video memory. On a 5 GB card: 16k fits with default Conversation memory; 32k and 48k fit with int8." Type="Variable" Display="always" Required="false" Mask="false">16k</Config>
   <Config Name="Conversation memory" Target="KV" Default="default|fp16|int8|q4_0" Mode="" Description="How precisely the conversation is stored on the card. default: most exact, needs the most memory. fp16, int8, q4_0: each smaller, so a longer Context fits; q4_0 loses some accuracy on long texts." Type="Variable" Display="always" Required="false" Mask="false">default</Config>
   <Config Name="Drafting" Target="DRAFTING" Default="off|auto|mtp|dflash2" Mode="" Description="off saves video memory" Type="Variable" Display="advanced" Required="false" Mask="false">off</Config>
   <Config Name="Pictures" Target="VISION" Default="off|cpu" Mode="" Description="cpu: pictures are read on the processor (slow). The image has no GPU picture reader." Type="Variable" Display="advanced" Required="false" Mask="false">off</Config>
