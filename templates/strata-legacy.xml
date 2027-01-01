@@ -46,8 +46,12 @@ cat /data/diagnosis.txt                   last system report and cause of a fail
   <Beta>true</Beta>
   <Requires>Nvidia Driver plugin with driver 575.51 or newer, an NVIDIA card from Pascal up and a CPU with AVX.</Requires>
   <Icon>https://raw.githubusercontent.com/Popoboxxo/unraid-templates/main/icon.png</Icon>
-  <Date>2026-12-31</Date>
-  <Changes>### 0.2.46-legacy.5 (2026-12-31)
+  <Date>2027-01-01</Date>
+  <Changes>### 0.2.46-legacy.6 (2027-01-01)
+**Fixed**
+- Changing the model on an existing install no longer stops the start; each further model gets its own saved settings, the API key stays
+
+### 0.2.46-legacy.5 (2026-12-31)
 **New**
 - Muse-Glimmer 1.5 30B (NVIDIA cards from Volta / RTX 20 up; not tested on a graphics card yet)
 
